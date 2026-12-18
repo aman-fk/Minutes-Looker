@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minutes Quick Linker</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f3f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 0 1px 10px 0 rgba(0,0,0,.15);
+            width: 450px;
+        }
+        .header {
+            /* Updated color to Hex - AD004B */
+            background-color: #AD004B;
+            margin: -40px -40px 30px -40px;
+            padding: 20px;
+            color: white;
+            text-align: left;
+            font-weight: 500;
+            font-size: 18px;
+        }
+        .input-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #212121;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 2px;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            border-color: #AD004B;
+            box-shadow: 0 0 3px rgba(173, 0, 75, 0.3);
+        }
+        .fsn-box { border-left: 5px solid #fb641b; }
+        .item-box { border-left: 5px solid #ff9f00; }
+        .hint {
+            font-size: 12px;
+            color: #878787;
+            margin-top: 8px;
+        }
+        b { color: #AD004B; }
+        .lower-tag {
+            background: #eee;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .footer {
+            font-size: 11px;
+            color: #d0d0d0;
+            margin-top: 25px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">Minutes Quick Linker (v1)</div>
+    
+    <div class="input-group">
+        <label>1. Search via FSN (PID)</label>
+        <input type="text" id="fsnInput" class="fsn-box" placeholder="Paste FSN and hit Enter..." autofocus onkeypress="handleFsn(event)">
+        <p class="hint">Redirects to <b>Minutes</b> product page using PID.</p>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #f0f0f0; margin: 30px 0;">
+
+    <div class="input-group">
+        <label>2. Search via Item ID</label>
+        <input type="text" id="itemInput" class="item-box" placeholder="Paste Item ID and hit Enter..." onkeypress="handleItem(event)">
+        <p class="hint">Redirects to <b>Minutes</b> product page using Item ID.</p>
+    </div>
+
+    <div class="footer">Modified version of the <a href="https://script.google.com/a/macros/flipkart.com/s/AKfycbz4R0ZKCFRueovB4TshEBTIPFWonoyfwUcb5tZfhFQV1r0_5j8ZWHPG8c_UZRFOttEQ/exec" target="_blank" rel="noopener" style="color:#2874f0;font-weight:bold;">Flipkart Quick Linker</a> created by Aman</div>
+</div>
+
+<script>
+    function handleFsn(event) {
+        if (event.key === "Enter") {
+            const val = document.getElementById('fsnInput').value.trim();
+            if(val) {
+                // Modified for Minutes redirection
+                const url = `https://www.flipkart.com/product/p/itemid?pid=${val}&marketplace=HYPERLOCAL&shopId=ben_166_wh_hl_01&pageUID=${Date.now()}`;
+                openNewTab(url);
+                document.getElementById('fsnInput').value = '';
+            }
+        }
+    }
+
+    function handleItem(event) {
+        if (event.key === "Enter") {
+            const val = document.getElementById('itemInput').value.trim();
+            if(val) {
+                const lowerVal = val.toLowerCase();
+                // Modified for Minutes redirection
+                const url = `https://www.flipkart.com/product/p/${lowerVal}?marketplace=HYPERLOCAL&shopId=ben_166_wh_hl_01&pageUID=${Date.now()}`;
+                openNewTab(url);
+                document.getElementById('itemInput').value = '';
+            }
+        }
+    }
+
+    function openNewTab(url) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.click();
+    }
+</script>
+
+</body>
+</html>
